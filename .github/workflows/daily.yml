@@ -69,12 +69,6 @@ jobs:
           fi
           bash w/tools/esegui.sh decidi >> uscita.txt 2>&1 || { echo "Non riuscito."; exit 1; }
 
-      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        if: steps.d.outputs.audio == 'si'
-        with:
-          path: ~/.cache/voce-tts
-          key: c-1
-
       - name: Esegui
         if: steps.d.outputs.fare == 'true'
         env:
@@ -84,7 +78,6 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SENTINELLE: ${{ secrets.SENTINELLE }}
           GH_TOKEN: ${{ github.token }}
-          AUDIO_DAYS: '0'
         run: |
           bash w/tools/esegui.sh lavora >> uscita.txt 2>&1 && echo "Fatto." || { echo "Non riuscito."; exit 1; }
 
