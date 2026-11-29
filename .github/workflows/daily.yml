@@ -28,7 +28,7 @@ concurrency:
 jobs:
   lavoro:
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ github.event.inputs.tipo == 'prova' && 100 || 60 }}
+    timeout-minutes: ${{ github.event.inputs.tipo == 'prova' && 100 || 90 }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -68,6 +68,14 @@ jobs:
             echo "Dati non raggiungibili."; exit 1
           fi
           bash w/tools/esegui.sh decidi >> uscita.txt 2>&1 || { echo "Non riuscito."; exit 1; }
+
+      - name: Pausa
+        if: steps.d.outputs.fare == 'true'
+        env:
+          ATTESA: ${{ steps.d.outputs.attesa }}
+        run: |
+          case "$ATTESA" in ''|*[!0-9]*) exit 0 ;; esac
+          [ "$ATTESA" -le 3600 ] && sleep "$ATTESA" || true
 
       - name: Esegui
         if: steps.d.outputs.fare == 'true'
