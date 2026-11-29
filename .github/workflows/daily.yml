@@ -84,7 +84,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SENTINELLE: ${{ secrets.SENTINELLE }}
           GH_TOKEN: ${{ github.token }}
-          AUDIO_DAYS: '19'
+          AUDIO_DAYS: '0'
         run: |
           bash w/tools/esegui.sh lavora >> uscita.txt 2>&1 && echo "Fatto." || { echo "Non riuscito."; exit 1; }
 
